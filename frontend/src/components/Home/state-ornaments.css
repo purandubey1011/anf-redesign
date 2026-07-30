@@ -1,0 +1,74 @@
+.state-ornament {
+  position: absolute !important;
+  z-index: 0 !important;
+  width: clamp(120px, 13vw, 205px);
+  height: auto;
+  opacity: .11;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+  animation: stateOrnamentDrift 12s ease-in-out infinite alternate;
+}
+
+.state-ornament--light {
+  opacity: .13;
+  filter: brightness(0) invert(1);
+}
+
+.state-ornament--culture { left: -42px; bottom: 5%; animation-duration: 13s; }
+.state-ornament--programs { right: -36px; top: 7%; animation-duration: 11s; animation-delay: -3s; }
+.state-ornament--story { right: -28px; bottom: 3%; animation-duration: 14s; animation-delay: -6s; }
+.state-ornament--community { left: -52px; top: 8%; animation-duration: 12.5s; animation-delay: -2s; }
+.state-ornament--impact { right: -44px; bottom: 4%; animation-duration: 15s; animation-delay: -8s; }
+.state-ornament--partners { left: -38px; top: 5%; animation-duration: 13.5s; animation-delay: -4s; }
+.state-ornament--legacy { right: -48px; top: 4%; animation-duration: 14.5s; animation-delay: -9s; }
+.state-ornament--final { left: 7%; bottom: 4%; animation-duration: 12s; animation-delay: -5s; }
+
+.institution-culture,
+.premium-programs,
+.institution-story,
+.institution-community,
+.premium-impact,
+.partner-marquee-section,
+.institution-legacy,
+.premium-final-cta {
+  position: relative;
+  isolation: isolate;
+}
+
+.institution-culture > :not(.state-ornament),
+.premium-programs > :not(.state-ornament),
+.institution-story > :not(.state-ornament),
+.institution-community > :not(.state-ornament),
+.premium-impact > :not(.state-ornament),
+.partner-marquee-section > :not(.state-ornament),
+.institution-legacy > :not(.state-ornament),
+.premium-final-cta > :not(.state-ornament) {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes stateOrnamentDrift {
+  0% { transform: translate3d(0, 0, 0) rotate(-2deg); }
+  50% { transform: translate3d(7px, -9px, 0) rotate(1deg); }
+  100% { transform: translate3d(-4px, 7px, 0) rotate(3deg); }
+}
+
+@media (max-width: 700px) {
+  .state-ornament {
+    width: clamp(92px, 29vw, 132px);
+    opacity: .075;
+  }
+
+  .state-ornament--story,
+  .state-ornament--partners,
+  .state-ornament--final {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .state-ornament {
+    animation: none;
+  }
+}

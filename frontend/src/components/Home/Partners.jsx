@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from "react";
+﻿import { useLayoutEffect, useRef, useState } from "react";
 
 const Partners = () => {
   const [imagePath, setImagePath] = useState("");
@@ -41,8 +41,8 @@ const Partners = () => {
   }, []);
 
   return (
-    <section id="partners" className="overflow-hidden bg-white py-12 text-[#263346] lg:py-[8.2vh]">
-      <div className="flex flex-col items-center lg:flex-row">
+    <section id="partners" className="overflow-hidden bg-white py-12 text-[#050505] lg:py-[8.2vh]">
+      <div className="mx-auto flex w-full max-w-[1920px] flex-col items-center justify-center lg:flex-row">
         <svg className="pointer-events-none absolute h-0 w-0" aria-hidden="true">
           <defs>
             <clipPath id="partners-image-clip" clipPathUnits="userSpaceOnUse">
@@ -51,47 +51,46 @@ const Partners = () => {
           </defs>
         </svg>
 
-        <div
-          ref={imageRef}
-          className="relative aspect-[876/799] w-[94vw] overflow-hidden lg:w-[45.625vw]"
-          style={
-            imagePath
-              ? {
-                  clipPath: "url(#partners-image-clip)",
-                  WebkitClipPath: "url(#partners-image-clip)",
-                }
-              : undefined
-          }
-        >
-          <img
-            src="https://www.gatesfoundation.org/-/media/gfo/5ideas_articles/portraits-of-potential/pohp-homepage-hero-crop.jpg?rev=f88952ed17e0411c87eb5eff8555f850&w=1756&hash=9ECDD67E1D835D837BDCB47DE02EE567"
-            alt="Two farming partners standing together"
-            className="absolute inset-0 h-full w-full object-cover"
-            style={{ objectPosition: "center" }}
-          />
+        <div className="partners-gate-reveal relative aspect-[876/799] w-[94vw] overflow-hidden lg:w-1/2 lg:shrink-0">
+          <div
+            ref={imageRef}
+            className="absolute inset-0 overflow-hidden"
+            style={
+              imagePath
+                ? {
+                    clipPath: "url(#partners-image-clip)",
+                    WebkitClipPath: "url(#partners-image-clip)",
+                  }
+                : undefined
+            }
+          >
+            <img
+              src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1600&q=88"
+              alt="People travelling through Northeast India"
+              className="absolute inset-0 h-full w-full object-cover"
+              style={{ objectPosition: "center" }}
+            />
+          </div>
         </div>
 
-        <div className="flex flex-1 justify-center px-6 py-14 text-center lg:px-0 lg:py-0 lg:pl-[4vw] lg:pr-[12vw]">
-          <div className="w-full lg:w-[34.375vw]">
+        <div className="flex flex-1 items-center justify-center self-stretch px-6 py-14 text-center lg:px-[5vw] lg:py-0">
+          <div className="flex w-full flex-col items-center text-center lg:w-[36vw]">
             <h2
-              className="text-[13vw] font-medium leading-[1.03] text-[#303b49] sm:text-[8vw] lg:text-[2.08vw]"
+              className="w-full text-center text-[13vw] font-medium leading-[0.96] text-[#050505] sm:text-[8vw] lg:text-[3.5vw]"
               style={{ fontFamily: "Caveat, cursive" }}
             >
               <span className="block">Partners</span>
-              <span className="block">of Human</span>
-              <span className="block">Potential</span>
+              <span className="block">in shared</span>
+              <span className="block">purpose</span>
             </h2>
 
-            <p className="mx-auto mt-8 font-serif text-[5.2vw] leading-[1.4] text-[#1f2e43] sm:w-[72vw] sm:text-[3.2vw] lg:w-[27.08vw] lg:text-[1.04vw]">
-              How does the work of our partners come to life? How does that
-              work create potential around the world? Watch, read, and
-              experience the stories of good people doing great things that
-              can lead to even greater things.
+            <p className="mx-auto mt-8 font-serif text-[5.2vw] leading-[1.4] text-[#050505] sm:w-[72vw] sm:text-[3.2vw] lg:w-[32vw] lg:text-[1.04vw]">
+              Discover the people and organisations collaborating with ANF to build connections, celebrate cultures and create lasting impact across Northeast India.
             </p>
 
             <a
               href="#partners"
-              className="mt-7 inline-flex items-center justify-center rounded-lg bg-[#f3d300] px-6 py-2 font-sans text-[5vw] font-normal text-[#263346] transition-colors hover:bg-[#ffe139] sm:text-[3vw] lg:text-[1.04vw]"
+              className="mt-7 inline-flex items-center justify-center rounded-lg bg-[#0f6b3d] px-6 py-2 font-sans text-[5vw] font-normal text-[#050505] transition-colors hover:bg-[#14884f] sm:text-[3vw] lg:text-[1.04vw]"
             >
               Learn more
             </a>
@@ -103,3 +102,5 @@ const Partners = () => {
 };
 
 export default Partners;
+
+

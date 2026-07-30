@@ -1,0 +1,66 @@
+/* This chapter is intentionally content-height so its initiative cards never crop. */
+.premium-home main > section.premium-programs {
+  display: block;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  overflow: visible;
+  padding-top: clamp(105px, 9vw, 155px);
+  padding-bottom: clamp(105px, 9vw, 155px);
+}
+
+.premium-programs .premium-program-image {
+  height: clamp(280px, 27vw, 400px);
+}
+
+.premium-programs .premium-section-head {
+  margin-bottom: clamp(52px, 5vw, 78px);
+}
+
+.premium-program-card[aria-disabled="true"] {
+  cursor: default;
+}
+
+.premium-program-card[aria-disabled="true"]:hover img {
+  transform: none;
+}
+
+@media (max-width: 900px) {
+  .premium-home main > section.premium-programs {
+    padding: 80px 7vw;
+  }
+
+  .premium-programs .premium-section-head {
+    margin-bottom: 48px;
+  }
+
+  .premium-programs .premium-section-head > p {
+    display: block;
+  }
+
+  .premium-programs .premium-program-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 42px;
+    overflow: visible;
+  }
+
+  .premium-programs .premium-program-card {
+    width: auto;
+    flex: initial;
+  }
+
+  .premium-programs .premium-program-image {
+    height: min(76vw, 440px);
+  }
+}
+
+@media (max-width: 540px) {
+  .premium-home main > section.premium-programs {
+    padding: 70px 6vw;
+  }
+
+  .premium-programs .premium-program-image {
+    height: min(78vw, 380px);
+  }
+}

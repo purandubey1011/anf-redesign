@@ -1,41 +1,40 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+﻿import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   ChevronDown,
   ChevronUp,
   Menu,
   Pause,
   Play,
-  Search,
   X,
 } from "lucide-react";
 
 const slides = [
   {
     image:
-      "https://images.unsplash.com/photo-1591451855781-9eb0f9726a33?auto=format&fit=crop&w=2000&q=88",
+      "https://images.unsplash.com/photo-1591451855781-9eb0f9726a33?auto=format&fit=crop&w=2200&q=90",
     position: "center 40%",
-    title: "Our efforts strive toward one goal",
-    titleLines: ["Our efforts strive", "toward one goal"],
-    copy: "That every child, no matter where they are born, can reach their full potential.",
-    button: "See our three focus areas",
+    title: "Discover Northeast India",
+    titleLines: ["Discover", "Northeast India"],
+    copy: "Connect with its people. Experience its spirit.",
+    button: "Explore our journey",
   },
   {
     image:
-      "https://images.unsplash.com/photo-1489493585363-d69421e0edd3?auto=format&fit=crop&w=2000&q=88",
+      "https://images.unsplash.com/photo-1489493585363-d69421e0edd3?auto=format&fit=crop&w=2200&q=90",
     position: "center",
-    title: "The road to 2045",
-    titleLines: ["The road to 2045"],
-    copy: "The future is shaped by what we choose to do together today.",
-    button: "Read the annual letter",
+    title: "Experience the spirit of Northeast India",
+    titleLines: ["Experience the spirit", "of Northeast India"],
+    copy: "Amazing Namaste Foundation creates meaningful journeys, conversations and collaborations that bring people closer to Northeast India and to one another.",
+    button: "Explore our journeys",
   },
   {
     image:
-      "https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=2000&q=88",
+      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=2200&q=90",
     position: "center",
-    title: "We can't stop at almost",
-    titleLines: ["We can't stop at", "almost"],
-    copy: "The world has made incredible progress improving children's health, and we have to keep going.",
-    button: "Read the new Goalkeepers report",
+    title: "Be part of the story",
+    titleLines: ["Be part of", "the story"],
+    copy: "Together, we can celebrate diversity, build stronger connections and create opportunities that inspire lasting impact.",
+    button: "Get involved",
   },
 ];
 
@@ -104,21 +103,19 @@ const Hero = () => {
   };
 
   return (
-    <section className="min-h-screen overflow-hidden bg-[#f3d300] text-[#2b374b]">
-      <header className="relative z-40 mx-auto flex h-[11vh] w-[90vw] items-center justify-between md:w-[84vw] lg:w-[77vw]">
+    <section className="overflow-hidden bg-white pt-[11vh] text-[#050505]">
+      <header className="fixed left-0 right-0 top-0 z-50 mx-auto flex h-[11vh] w-full items-center justify-between border-b border-black/10 bg-white px-[5vw] shadow-[0_8px_30px_rgba(17,21,19,0.06)] md:px-[8vw] lg:px-[11.5vw]">
         <a
-          href="#"
-          className="font-serif text-[7vw] font-medium leading-none tracking-normal text-[#2b374b] sm:text-[4.5vw] lg:text-[1.67vw]"
-          aria-label="Gates Foundation home"
+          href="/"
+          className="max-w-[62vw] font-serif text-[7vw] font-medium leading-none tracking-normal text-[#050505] sm:text-[4.5vw] lg:max-w-none lg:text-[1.67vw]"
+          aria-label="Amazing Namaste Foundation home"
         >
-          Gates Foundation
+          Amazing Namaste Foundation
         </a>
 
         <nav className="hidden items-center gap-[1.67vw] text-[0.94vw] font-semibold lg:flex">
           {[
-            ["About us", "#about"],
-            ["Our work", "#work"],
-            ["Ideas", "#ideas"],
+            ["Contact", "/contact"],
           ].map(([label, href]) => (
             <a key={label} href={href} className="group flex items-center gap-1">
               {label}
@@ -133,14 +130,6 @@ const Hero = () => {
 
         <button
           type="button"
-          className="hidden items-center gap-[0.7vw] text-[0.78vw] font-semibold lg:flex"
-          aria-label="Search"
-        >
-          Search <Search size={23} strokeWidth={2.4} />
-        </button>
-
-        <button
-          type="button"
           className="flex size-11 items-center justify-center lg:hidden"
           onClick={() => setMenuOpen((open) => !open)}
           aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -150,15 +139,8 @@ const Hero = () => {
         </button>
 
         {menuOpen && (
-          <nav className="absolute left-0 top-full flex w-full flex-col bg-[#f3d300] px-1 pb-7 pt-4 text-[5.5vw] font-semibold shadow-lg sm:text-[3.2vw] lg:hidden">
-            {['About us', 'Our work', 'Ideas'].map((label) => (
-              <a key={label} href={`#${label.toLowerCase().replace(' ', '-')}`} className="border-t border-black/20 py-4">
-                {label}
-              </a>
-            ))}
-            <button type="button" className="flex items-center gap-3 border-y border-black/20 py-4">
-              Search <Search size={21} />
-            </button>
+          <nav className="absolute left-0 top-full flex w-full flex-col bg-[#0f6b3d] px-1 pb-7 pt-4 text-[5.5vw] font-semibold shadow-lg sm:text-[3.2vw] lg:hidden">
+            <a href="/contact" className="border-t border-black/20 py-4">Contact</a>
           </nav>
         )}
       </header>
@@ -172,9 +154,10 @@ const Hero = () => {
           </defs>
         </svg>
 
-        <div
-          ref={heroRef}
-          className="hero-gate relative mx-auto h-[100vh] min-h-[90vh] w-full overflow-hidden lg:h-[110vh] lg:min-h-[90vh] lg:w-[90vw]"
+        <div className="hero-reveal-wrap relative mx-auto h-[76vh] min-h-[560px] w-full overflow-hidden sm:h-[78vh] lg:h-[82vh] lg:min-h-[640px] lg:w-[90vw]">
+          <div
+            ref={heroRef}
+            className="hero-gate relative h-full min-h-full w-full overflow-hidden"
           style={
             tankPath
               ? {
@@ -188,11 +171,11 @@ const Hero = () => {
             <img
               key={slide.image}
               src={slide.image}
-              alt="A parent caring for a child"
-              className={`absolute inset-0 h-full w-full object-cover transition-all duration-1000 ${
+              alt="Nature landscape in Northeast India"
+              className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-1000 ease-out ${
                 index === activeSlide
                   ? "scale-100 opacity-100"
-                  : "pointer-events-none scale-[1.025] opacity-0"
+                  : "pointer-events-none scale-[1.04] opacity-0"
               }`}
               style={{ objectPosition: slide.position }}
             />
@@ -212,8 +195,8 @@ const Hero = () => {
               {slides[activeSlide].copy}
             </p>
             <a
-              href="#learn-more"
-              className="mt-7 inline-flex min-h-[7vh] items-center justify-center rounded-lg bg-[#f3d300] px-8 text-center text-[4.5vw] font-semibold text-[#14213d] transition-colors hover:bg-[#ffe33a] sm:min-w-[42vw] sm:text-[2.8vw] lg:min-w-[16.77vw] lg:text-[1.09vw]"
+              href="/contact"
+              className="mt-7 inline-flex min-h-[7vh] items-center justify-center rounded-lg bg-[#0f6b3d] px-8 text-center text-[4.5vw] font-semibold text-[#ffffff] transition-colors hover:bg-[#14884f] sm:min-w-[42vw] sm:text-[2.8vw] lg:min-w-[16.77vw] lg:text-[1.09vw]"
             >
               {slides[activeSlide].button}
             </a>
@@ -227,7 +210,7 @@ const Hero = () => {
                 onClick={() => setActiveSlide(index)}
                 className={`size-5 rounded-full border-2 transition-colors ${
                   index === activeSlide
-                    ? "border-[#f3d300] bg-[#f3d300]"
+                    ? "border-[#0f6b3d] bg-[#0f6b3d]"
                     : "border-white bg-transparent"
                 }`}
                 aria-label={`Show slide ${index + 1}`}
@@ -247,12 +230,13 @@ const Hero = () => {
           <button
             type="button"
             onClick={() => setIsPlaying((playing) => !playing)}
-            className="absolute bottom-8 right-5 z-20 flex size-11 items-center justify-center rounded-full bg-[#263044]/70 text-white backdrop-blur-sm sm:right-9 lg:right-[5.4%]"
+            className="absolute bottom-8 right-5 z-20 flex size-11 items-center justify-center rounded-full bg-[#050505]/70 text-white backdrop-blur-sm sm:right-9 lg:right-[5.4%]"
             aria-label={isPlaying ? "Pause slideshow" : "Play slideshow"}
           >
             {isPlaying ? <Pause size={19} fill="currentColor" /> : <Play size={19} fill="currentColor" />}
           </button>
 
+          </div>
         </div>
       </div>
     </section>
@@ -260,3 +244,6 @@ const Hero = () => {
 };
 
 export default Hero;
+
+
+

@@ -1,38 +1,38 @@
-import { ArrowRight } from "lucide-react";
+﻿import { ArrowRight } from "lucide-react";
 
 const videos = [
   {
     image:
-      "https://images.unsplash.com/photo-1535591273668-578e31182c4f?auto=format&fit=crop&w=1400&q=88",
-    title: "Why smallholder farmers are investing in a new kind of tilapia",
+      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=88",
+    title: "Experiencing Northeast India beyond the map",
     description:
-      "While smallholder farmers are facing an increasingly difficult climate, it’s crucial to have climate-resilient resources to improve nutrition and incomes. Learn how an improved tilapia is one example of climate-friendly food that can reduce malnutrition.",
+      "Journey through the landscapes, cultures and communities of Northeast India with participants from North East on Wheels. Discover how an expedition can become an experience of learning, connection and national integration.",
   },
   {
     image:
-      "https://images.unsplash.com/photo-1576671081837-49000212a370?auto=format&fit=crop&w=1400&q=88",
+      "https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=1400&q=88",
     title:
-      "How auto-disable syringes and other innovations ensure wider vaccine access",
+      "Women on Wheels: journeys that inspire change",
     description:
-      "Public health physician Dr. Marcy Ahun discusses vaccine delivery innovations, like the auto-disable syringe, that have prevented needle reuse and saved lives in the process.",
+      "Meet the women who stepped forward to explore new places, engage with communities and create conversations around confidence, leadership and participation.",
   },
   {
     image:
-      "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=1400&q=88",
+      "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1400&q=88",
     title:
-      "WATCH: The only tuberculosis vaccine is a century old. New innovations are around the corner.",
+      "Namaste Samvaad: conversations that build understanding",
     description:
-      "An expert reveals some of the most exciting innovations in the R&D pipeline that could transform life for people affected by this deadly disease.",
+      "Listen to inspiring voices from Northeast India share their experiences, perspectives and ideas on culture, leadership, society and nation-building.",
     credit: [
-      "By Puneet Dewan",
-      "Senior Program Officer, TB Delivery, Gates Foundation",
+      "From participation to a Guinness World Record",
+      "Discover the story of Lakshya and the power of collective purpose.",
     ],
   },
 ];
 
 const Videos = () => {
   return (
-    <section id="videos" className="min-h-[95vh] bg-white py-[5vh] text-[#2d3947]">
+    <section id="videos" className="min-h-[95vh] bg-white py-[5vh] text-[#050505]">
       <div className="mx-auto w-[90vw] lg:w-[76vw]">
         <div className="flex items-start justify-between">
           <h2
@@ -47,7 +47,7 @@ const Videos = () => {
             className="mt-[1vh] flex items-center gap-[0.7vw] text-[4.5vw] font-normal leading-none sm:text-[2.8vw] lg:text-[1.05vw]"
             style={{ fontFamily: '"Arial Narrow", Arial, sans-serif' }}
           >
-            <span className="border-b border-[#2d3947] pb-[0.4vh]">
+            <span className="border-b border-[#050505] pb-[0.4vh]">
               See all videos
             </span>
             <ArrowRight className="size-[5vw] sm:size-[3vw] lg:size-[1.2vw]" strokeWidth={3} />
@@ -64,14 +64,14 @@ const Videos = () => {
               />
 
               <h3
-                className="mt-[3.5vh] text-[7vw] font-normal leading-[1.18] text-[#263443] underline decoration-[0.08vw] underline-offset-[0.4vw] sm:text-[4.5vw] lg:mt-[4.5vh] lg:text-[1.65vw]"
+                className="mt-[3.5vh] text-[7vw] font-normal uppercase leading-[1.18] text-[#050505] underline decoration-[0.08vw] underline-offset-[0.4vw] sm:text-[4.5vw] lg:mt-[4.5vh] lg:text-[1.65vw]"
                 style={{ fontFamily: "Impact, Arial Narrow, sans-serif" }}
               >
                 <a href="#video">{video.title}</a>
               </h3>
 
               <p
-                className="mt-[2.5vh] text-[4.8vw] font-medium leading-[1.38] text-[#1f2b39] sm:text-[3vw] lg:text-[1.05vw]"
+                className="mt-[2.5vh] text-[4.8vw] font-medium leading-[1.38] text-[#050505] sm:text-[3vw] lg:text-[1.05vw]"
                 style={{ fontFamily: "Source Serif 4, Georgia, serif" }}
               >
                 {video.description}
@@ -79,7 +79,7 @@ const Videos = () => {
 
               {video.credit && (
                 <p
-                  className="mt-[2.8vh] text-[4.8vw] font-medium leading-[1.45] text-[#1f2b39] sm:text-[3vw] lg:text-[1.05vw]"
+                  className="mt-[2.8vh] text-[4.8vw] font-medium leading-[1.45] text-[#050505] sm:text-[3vw] lg:text-[1.05vw]"
                   style={{ fontFamily: "Source Serif 4, Georgia, serif" }}
                 >
                   {video.credit.map((line) => (
@@ -98,3 +98,4 @@ const Videos = () => {
 };
 
 export default Videos;
+

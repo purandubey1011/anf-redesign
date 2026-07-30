@@ -1,0 +1,24 @@
+import logo01 from "../assets/partners/partner-01.png";
+import logo02 from "../assets/partners/partner-02.png";
+import logo03 from "../assets/partners/partner-03.png";
+import logo04 from "../assets/partners/partner-04.png";
+import logo05 from "../assets/partners/partner-05.png";
+import logo06 from "../assets/partners/partner-06.png";
+import logo07 from "../assets/partners/partner-07.png";
+import logo08 from "../assets/partners/partner-08.png";
+import logo09 from "../assets/partners/partner-09.png";
+import logo10 from "../assets/partners/partner-10.png";
+import logo11 from "../assets/partners/partner-11.png";
+import logo12 from "../assets/partners/partner-12.png";
+import logo13 from "../assets/partners/partner-13.png";
+import logo14 from "../assets/partners/partner-14.png";
+import logo15 from "../assets/partners/partner-15.png";
+import logo16 from "../assets/partners/partner-16.png";
+import logo17 from "../assets/partners/partner-17.png";
+import logo18 from "../assets/partners/partner-18.png";
+import logo19 from "../assets/partners/partner-19.png";
+import logo20 from "../assets/partners/partner-20.png";
+import logo21 from "../assets/partners/partner-21.png";
+import logo22 from "../assets/partners/partner-22.png";
+
+export const partnerLogos = [logo01, logo02, logo03, logo04, logo05, logo06, logo07, logo08, logo09, logo10, logo11, logo12, logo13, logo14, logo15, logo16, logo17, logo18, logo19, logo20, logo21, logo22];

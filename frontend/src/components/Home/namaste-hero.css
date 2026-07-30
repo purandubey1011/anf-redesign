@@ -1,0 +1,25 @@
+.premium-hero-copy h1.premium-hero-state-title {
+  max-width: 880px;
+  margin: 22px 0 24px;
+  font-size: clamp(3.8rem, 6.2vw, 7.2rem);
+  line-height: .88;
+  text-wrap: balance;
+}
+
+.premium-hero-state-title em {
+  color: var(--lime);
+  font-style: italic;
+  text-shadow: 0 3px 24px rgba(6, 20, 14, .28);
+}
+
+@media (max-width: 900px) {
+  .premium-hero-copy h1.premium-hero-state-title {
+    font-size: clamp(3.25rem, 10vw, 5.7rem);
+  }
+}
+
+@media (max-width: 540px) {
+  .premium-hero-copy h1.premium-hero-state-title {
+    font-size: clamp(3rem, 13vw, 4.4rem);
+  }
+}

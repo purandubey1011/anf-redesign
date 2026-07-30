@@ -1,0 +1,177 @@
+.gate-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  contain: strict;
+  isolation: isolate;
+  overflow: hidden;
+  pointer-events: none;
+  background: transparent;
+  animation: gateLoaderExit 2300ms linear both;
+}
+
+.gate-loader__portal {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.gate-loader__brand {
+  --gate-brand-start-y: calc(52vh - 15px);
+  --gate-brand-mid-y: calc(36.4vh - 10.5px);
+  position: fixed;
+  left: 50%;
+  top: 15px;
+  z-index: 5;
+  width: auto;
+  height: 58px;
+  transform: translate3d(-50%, var(--gate-brand-start-y), 0) scale(1.75);
+  transform-origin: center;
+  animation: gateBrandDock 1500ms linear 500ms forwards;
+  transition: opacity 100ms ease;
+  will-change: transform, opacity;
+}
+
+.gate-loader__brand.is-docked {
+  opacity: 0;
+}
+
+.gate-loader__brand img {
+  display: block;
+  width: auto;
+  height: 100%;
+  opacity: 0;
+  transform: translate3d(0, 24px, 0) scale(.96);
+  animation: gateBrandAppear 500ms ease-out 180ms forwards;
+}
+
+.gate-loader__panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: #f3f0e8;
+  will-change: transform;
+}
+
+.gate-loader__panel--left {
+  left: 0;
+  width: 50.1%;
+  border-right: 1px solid rgba(16, 35, 27, .15);
+  transform-origin: left center;
+  animation: gatePanelWidth 1500ms linear 500ms forwards;
+}
+
+.gate-loader__panel--right {
+  right: 0;
+  width: 50.1%;
+  border-left: 1px solid rgba(16, 35, 27, .15);
+  transform-origin: right center;
+  animation: gatePanelWidth 1500ms linear 500ms forwards;
+}
+
+.gate-loader__panel--up {
+  left: 0;
+  z-index: 2;
+  width: 100%;
+  border-bottom: 1px solid rgba(16, 35, 27, .12);
+  background: #f3f0e8;
+  transform-origin: center top;
+  animation: gatePanelHeight 1500ms linear 500ms forwards;
+}
+
+@keyframes gatePanelWidth {
+  0% {
+    transform: scaleX(1);
+    animation-timing-function: cubic-bezier(.16, .82, .22, 1);
+  }
+  48% {
+    transform: scaleX(.7);
+    animation-timing-function: ease-in-out;
+  }
+  100% { transform: scaleX(0); }
+}
+
+@keyframes gatePanelHeight {
+  0% {
+    transform: scaleY(1);
+    animation-timing-function: cubic-bezier(.16, .82, .22, 1);
+  }
+  48% {
+    transform: scaleY(.7);
+    animation-timing-function: ease-in-out;
+  }
+  100% { transform: scaleY(0); }
+}
+
+@keyframes gateBrandAppear {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes gateBrandDock {
+  0% {
+    transform: translate3d(-50%, var(--gate-brand-start-y), 0) scale(1.75);
+    animation-timing-function: cubic-bezier(.16, .82, .22, 1);
+  }
+  48% {
+    transform: translate3d(-50%, var(--gate-brand-mid-y), 0) scale(1.525);
+    animation-timing-function: linear;
+  }
+  53% {
+    transform: translate3d(-50%, var(--gate-brand-mid-y), 0) scale(1.525);
+    animation-timing-function: cubic-bezier(.27, .75, .35, 1);
+  }
+  100% { transform: translate3d(-50%, 0, 0) scale(1); }
+}
+
+@keyframes gateLoaderExit {
+  0%, 92% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gate-loader {
+    animation: gateReduced 180ms ease both;
+  }
+
+  .gate-loader__panel,
+  .gate-loader__portal,
+  .gate-loader__brand,
+  .gate-loader__brand img {
+    animation: none !important;
+  }
+
+  @keyframes gateReduced {
+    to { opacity: 0; }
+  }
+}
+
+@media (max-width: 900px) {
+  .gate-loader__brand {
+    --gate-brand-start-y: calc(52vh - 13px);
+    --gate-brand-mid-y: calc(36.4vh - 9.1px);
+    top: 13px;
+    height: 48px;
+    transform: translate3d(-50%, var(--gate-brand-start-y), 0) scale(1.8);
+  }
+
+  @keyframes gateBrandDock {
+    0% {
+      transform: translate3d(-50%, var(--gate-brand-start-y), 0) scale(1.8);
+      animation-timing-function: cubic-bezier(.16, .82, .22, 1);
+    }
+    48% {
+      transform: translate3d(-50%, var(--gate-brand-mid-y), 0) scale(1.56);
+      animation-timing-function: linear;
+    }
+    53% {
+      transform: translate3d(-50%, var(--gate-brand-mid-y), 0) scale(1.56);
+      animation-timing-function: cubic-bezier(.27, .75, .35, 1);
+    }
+    100% { transform: translate3d(-50%, 0, 0) scale(1); }
+  }
+}
